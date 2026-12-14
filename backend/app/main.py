@@ -1,4 +1,3 @@
-
 from fastapi import FastAPI
 
 from app.database.db import engine, Base
@@ -8,12 +7,14 @@ from app.models.bus import Bus
 from app.models.driver import Driver
 from app.models.route import Route
 from app.models.parent import Parent
+from app.models.parent_student import ParentStudent
 
 from app.api.student_api import router as student_router
 from app.api.bus_api import router as bus_router
 from app.api.driver_api import router as driver_router
 from app.api.route_api import router as route_router
 from app.api.parent_api import router as parent_router
+from app.api.parent_student_api import router as parent_student_router
 
 Base.metadata.create_all(bind=engine)
 
@@ -27,6 +28,7 @@ app.include_router(bus_router)
 app.include_router(driver_router)
 app.include_router(route_router)
 app.include_router(parent_router)
+app.include_router(parent_student_router)
 
 
 @app.get("/")
