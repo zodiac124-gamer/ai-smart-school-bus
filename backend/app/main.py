@@ -2,11 +2,14 @@
 from fastapi import FastAPI
 
 from app.database.db import engine, Base
+
 from app.models.student import Student
 from app.models.bus import Bus
+from app.models.driver import Driver
 
 from app.api.student_api import router as student_router
 from app.api.bus_api import router as bus_router
+from app.api.driver_api import router as driver_router
 
 Base.metadata.create_all(bind=engine)
 
@@ -17,6 +20,7 @@ app = FastAPI(
 
 app.include_router(student_router)
 app.include_router(bus_router)
+app.include_router(driver_router)
 
 
 @app.get("/")
