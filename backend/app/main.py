@@ -10,6 +10,7 @@ from app.models.parent_student import ParentStudent
 from app.models.bus_driver import BusDriver
 from app.models.bus_route import BusRoute
 from app.models.route_stop import RouteStop
+from app.models.student_bus import StudentBus
 
 from app.api.student_api import router as student_router
 from app.api.bus_api import router as bus_router
@@ -20,6 +21,7 @@ from app.api.parent_student_api import router as parent_student_router
 from app.api.bus_driver_api import router as bus_driver_router
 from app.api.bus_route_api import router as bus_route_router
 from app.api.route_stop_api import router as route_stop_router
+from app.api.student_bus_api import router as student_bus_router
 
 
 Base.metadata.create_all(bind=engine)
@@ -40,6 +42,7 @@ app.include_router(parent_student_router)
 app.include_router(bus_driver_router)
 app.include_router(bus_route_router)
 app.include_router(route_stop_router)
+app.include_router(student_bus_router)
 
 
 @app.get("/")
