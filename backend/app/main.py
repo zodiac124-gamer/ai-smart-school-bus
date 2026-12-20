@@ -1,5 +1,4 @@
 from fastapi import FastAPI
-
 from app.database.db import engine, Base
 
 from app.models.student import Student
@@ -9,6 +8,7 @@ from app.models.route import Route
 from app.models.parent import Parent
 from app.models.parent_student import ParentStudent
 from app.models.bus_driver import BusDriver
+from app.models.bus_route import BusRoute
 
 from app.api.student_api import router as student_router
 from app.api.bus_api import router as bus_router
@@ -17,13 +17,17 @@ from app.api.route_api import router as route_router
 from app.api.parent_api import router as parent_router
 from app.api.parent_student_api import router as parent_student_router
 from app.api.bus_driver_api import router as bus_driver_router
+from app.api.bus_route_api import router as bus_route_router
+
 
 Base.metadata.create_all(bind=engine)
+
 
 app = FastAPI(
     title="AI Smart School Bus System",
     version="1.0.0"
 )
+
 
 app.include_router(student_router)
 app.include_router(bus_router)
@@ -32,6 +36,7 @@ app.include_router(route_router)
 app.include_router(parent_router)
 app.include_router(parent_student_router)
 app.include_router(bus_driver_router)
+app.include_router(bus_route_router)
 
 
 @app.get("/")
